@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cryptarithm Solver</title>
+  <style>
+    /* 🌈 === Latar belakang & layout utama === */
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #a8c0ff, #3f2b96);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #333;
+    }
+
+    /* 🎯 === Kontainer utama === */
+    .container {
+      background: #ffffff;
+      padding: 40px 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      width: 330px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    /* 🧩 === Judul === */
+    h1 {
+      font-size: 26px;
+      margin-bottom: 18px;
+      color: #2b3f7f;
+    }
+
+    /* 🔠 === Teks cryptarithm === */
+    .cryptarithm {
+      font-size: 24px;
+      font-family: "Courier New", monospace;
+      white-space: pre;
+      margin-bottom: 16px;
+      color: #111;
+      text-align: right;
+      opacity: 0;
+      transform: translateY(-15px);
+      animation: fadeSlideIn 0.6s forwards;
+    }
+
+    /* ✨ Animasi untuk puzzle baru */
+    @keyframes fadeSlideIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 🧮 === Label Jawaban === */
+    .label {
+      font-weight: bold;
+      margin-top: 12px;
+      color: #2b3f7f;
+    }
+
+    /* 🔢 === Input === */
+    input[type="text"] {
+      width: 120px;
+      padding: 8px;
+      margin: 6px auto;
+      display: block;
+      text-align: right;
+      font-size: 16px;
+      border: 2px solid #ccc;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #3f2b96;
+      box-shadow: 0 0 6px rgba(63, 43, 150, 0.4);
+    }
+
+    /* 🔘 === Tombol === */
+    .button-row {
+      margin-top: 18px;
+    }
+
+    button {
+      background: #3f2b96;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-size: 15px;
+      cursor: pointer;
+      margin: 0 4px;
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      background: #5c4ed4;
+      transform: scale(1.05);
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    /* ✅ ❌ === Hasil === */
+    #result {
+      margin-top: 16px;
+      font-weight: bold;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    #result.success {
+      color: #1e9f55;
+    }
+
+    #result.error {
+      color: #e63946;
+    }
+
+    /* 📱 === Responsif === */
+    @media (max-width: 400px) {
+      .container {
+        width: 90%;
+        padding: 30px 20px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      input[type="text"] {
+        width: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Cryptarithm Solver</h1>
+
+    <div class="cryptarithm" id="puzzle"></div>
+
+    <div class="label">Jawaban</div>
+    <input type="text" id="input1" placeholder="Baris 1">
+    <input type="text" id="input2" placeholder="Baris 2">
+    <input type="text" id="input3" placeholder="Hasil">
+
+    <div class="button-row">
+      <button onclick="checkAnswer()">Cek</button>
+      <button onclick="resetInputs()">Reset</button>
+      <button onclick="generateCryptarithm()">Next</button>
+    </div>
+
+    <div id="result"></div>
+  </div>
+
+  <!-- 🔗 Memanggil file eksternal -->
+  <script src="cryptarithm.js"></script>
+</body>
+</html>
